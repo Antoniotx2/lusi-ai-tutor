@@ -1,0 +1,41 @@
+{
+  "comment": "Versions are pinned. SHA-256 values come from the winget-pkgs and Scoop catalogs, MD5 of ES-DE from its own latest_release.json. Never add BIOS files or games here.",
+  "packages": [
+    { "id": "7zr", "title": "7-Zip (распаковщик)", "version": "26.07", "kind": "tool", "target": "tools", "exe": "7zr.exe",
+      "urls": ["https://github.com/ip7z/7zip/releases/download/26.07/7zr.exe"],
+      "sha256": "62EAEFC9B69B9E9946438F552BA465521988C10611ED5E703E6BBB15747F2BEB" },
+    { "id": "retroarch", "title": "RetroArch (Денди, Sega, SNES, Game Boy, N64)", "version": "1.22.2", "kind": "archive", "target": "Emulators/RetroArch-Win64", "exe": "retroarch.exe",
+      "urls": ["https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch.7z"],
+      "sha256": "B2139B1D0F9D4526DC6B5CE23CBB3EFDC766096FA6F2C3DF016818B486AC6372" },
+    { "id": "pcsx2", "title": "PCSX2 (PlayStation 2)", "version": "2.8.2", "kind": "archive", "target": "Emulators/PCSX2-Qt", "exe": "pcsx2-qt.exe",
+      "urls": ["https://github.com/PCSX2/pcsx2/releases/download/v2.8.2/pcsx2-v2.8.2-windows-x64-Qt.7z"],
+      "sha256": "7DFC829CA1994CC1045AC49F05E39B6CF968B72E6A374C40E05C2A2B4AC200B4" },
+    { "id": "duckstation", "title": "DuckStation (PlayStation 1)", "version": "0.1-13282", "kind": "archive", "target": "Emulators/duckstation", "exe": "duckstation-qt-x64-ReleaseLTCG.exe",
+      "urls": ["https://github.com/stenzek/duckstation/releases/download/v0.1-13282/duckstation-windows-x64-release.zip"],
+      "sha256": "C6053AEB3070496333321BF512E25D9C1A75094625005F904182E20053C54D84" },
+    { "id": "ppsspp", "title": "PPSSPP (PSP)", "version": "2.0.2", "kind": "archive", "target": "Emulators/PPSSPP", "exe": "PPSSPPWindows64.exe",
+      "urls": ["https://github.com/hrydgard/ppsspp/releases/download/v2.0.2/PPSSPP-v2.0.2-Windows-x64.zip"],
+      "sha256": "2DAEA2EF643667D199978168D4A45D15DEA50A37D0136A6F5283A68855250B0C" },
+    { "id": "flycast", "title": "Flycast (Dreamcast)", "version": "2.7", "kind": "archive", "target": "Emulators/flycast", "exe": "flycast.exe",
+      "urls": ["https://github.com/flyinghead/flycast/releases/download/v2.7/flycast-win64-2.7.zip"],
+      "sha256": "7EDF489BA6B3053703A18CE8233767EB71A2D89E4BDA0421B312C2167A739161" },
+    { "id": "dolphin", "title": "Dolphin (GameCube и Wii)", "version": "2612", "kind": "archive", "target": "Emulators/Dolphin-x64", "exe": "Dolphin.exe",
+      "urls": ["https://dl.dolphin-emu.org/releases/2612/dolphin-2612-x64.7z"],
+      "sha256": "FC5A702EF369A822CD29C61E114EE36499AD747FE7ACDC439BC2A907E890F5AD" },
+    { "id": "es-de", "title": "ES-DE (общее меню)", "version": "3.5.0", "kind": "archive", "target": "ES-DE", "exe": "ES-DE.exe",
+      "urls": ["https://packages.es-de.org/release/3.5.0/ES-DE_3.5.0-x64_Portable.zip"],
+      "md5": "C13A725B973C1B6B2234A0C414DC4D4E" }
+  ],
+  "cores": {
+    "baseUrl": "https://buildbot.libretro.com/nightly/windows/x86_64/latest/",
+    "target": "Emulators/RetroArch-Win64/cores",
+    "items": [
+      { "file": "mesen_libretro.dll", "title": "Денди (NES)" },
+      { "file": "snes9x_libretro.dll", "title": "Super Nintendo" },
+      { "file": "genesis_plus_gx_libretro.dll", "title": "Sega Mega Drive, Master System, Game Gear" },
+      { "file": "gambatte_libretro.dll", "title": "Game Boy, Game Boy Color" },
+      { "file": "mgba_libretro.dll", "title": "Game Boy Advance" },
+      { "file": "mupen64plus_next_libretro.dll", "title": "Nintendo 64" }
+    ]
+  }
+}
