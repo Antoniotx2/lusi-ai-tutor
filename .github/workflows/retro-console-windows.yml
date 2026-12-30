@@ -1,0 +1,37 @@
+# Installs the retro console on a real Windows machine and starts every emulator.
+name: Retro console on Windows
+on:
+  push:
+    paths: ['retro-console/**', '.github/workflows/retro-console-windows.yml']
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline tests in Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          & retro-console\tests\Test-Installer.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Full installation
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File retro-console\installer\Install.ps1 -Unattended -InstallDir C:\RetroConsole
+          exit $LASTEXITCODE
+      - name: Second run skips finished parts
+        shell: cmd
+        run: retro-console\INSTALL.bat -Unattended -InstallDir C:\RetroConsole < nul
+      - name: Start every emulator
+        if: always()
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File retro-console\tests\Test-OnWindows.ps1 -InstallDir C:\RetroConsole -Output shots
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-result
+          path: shots

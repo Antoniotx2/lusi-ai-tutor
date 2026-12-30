@@ -4,3 +4,4 @@
 *.psm1 text eol=lf
 *.slang text eol=lf
 *.slangp text eol=lf
+*.nes binary

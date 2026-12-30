@@ -79,5 +79,6 @@ Constructor, Defcon 5, Defcon 5: Peace Has a Price, Slam 'n Jam '96, Street Figh
 - `installer/packages.json` — версии, адреса и контрольные суммы. Файл с чужой суммой не устанавливается.
 - Модули RetroArch берутся с официального сервера libretro без контрольной суммы: он публикует только последние сборки.
 - Тесты без интернета: `pwsh tests/Test-Installer.ps1`.
+- На настоящей Windows установку проверяет GitHub Actions: `.github/workflows/retro-console-windows.yml`.
 - Файлы `*.ps1` и `*.psm1` хранятся в UTF-8 с BOM, иначе PowerShell 5.1 испортит кириллицу.
 - Фильтр ScaleFX © Sp00kyFox, лицензия MIT (текст в файлах). Описания консолей в `es_systems.xml` взяты из ES-DE, лицензия MIT.
