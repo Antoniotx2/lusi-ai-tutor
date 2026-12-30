@@ -193,6 +193,12 @@ function Expand-Package {
 
 # ------------------------------------------------------------ Configuration --
 
+function Get-CleanPath {
+    # GetFullPath also turns "/" into "\" on Windows, which registry entries and some emulators need.
+    param([string]$Root, [string]$Child)
+    return [System.IO.Path]::GetFullPath((Join-Path $Root $Child))
+}
+
 $script:SpriteCores = @('Mesen', 'Snes9x', 'Genesis Plus GX', 'Gambatte', 'mGBA')
 $script:N64Options = 'Emulators/RetroArch-Win64/config/Mupen64Plus-Next/Mupen64Plus-Next.opt'
 $script:RetroArchCfg = 'Emulators/RetroArch-Win64/retroarch.cfg'
@@ -245,8 +251,8 @@ function Set-RetroArchConfig {
         video_driver = 'glcore'; video_shader_enable = 'true'; auto_shaders_enable = 'true'; global_core_options = 'false'
         # Accidental changes in the in-game menu must not lower the quality permanently.
         config_save_on_exit = 'false'
-        rgui_config_directory = (Join-Path $dir 'config')
-        system_directory = (Join-Path $Root 'BIOS/RetroArch')
+        rgui_config_directory = (Get-CleanPath $dir 'config')
+        system_directory = (Get-CleanPath $Root 'BIOS/RetroArch')
         video_fullscreen = 'true'; video_windowed_fullscreen = 'true'
         # Start+Select leaves the game, L3+R3 opens the menu.
         input_quit_gamepad_combo = '4'; quit_press_twice = 'false'; input_menu_toggle_gamepad_combo = '2'
@@ -276,8 +282,8 @@ function Set-PCSX2Config {
     Set-IniValue $ini 'UI' 'SettingsVersion' '1'
     Set-IniValue $ini 'UI' 'SetupWizardIncomplete' 'false'
     Set-IniValue $ini 'UI' 'ConfirmShutdown' 'false' -OnlyIfMissing
-    Set-IniValue $ini 'Folders' 'Bios' (Join-Path $Root 'BIOS/PS2')
-    Set-IniValue $ini 'GameList' 'RecursivePaths' (Join-Path $Root 'ROMs/ps2') -OnlyIfMissing
+    Set-IniValue $ini 'Folders' 'Bios' (Get-CleanPath $Root 'BIOS/PS2')
+    Set-IniValue $ini 'GameList' 'RecursivePaths' (Get-CleanPath $Root 'ROMs/ps2') -OnlyIfMissing
     Set-IniValue $ini 'EmuCore/GS' 'upscale_multiplier' ([string]$Quality.PS2)
     Set-IniValue $ini 'EmuCore/Speedhacks' 'vuThread' 'true' -OnlyIfMissing
     # Patches from the PCSX2 team change the running game's code: real 16:9 and no interlacing flicker.
@@ -299,8 +305,8 @@ function Set-DuckStationConfig {
     Set-IniValue $ini 'Main' 'SetupWizardIncomplete' 'false'
     Set-IniValue $ini 'Main' 'ConfirmPowerOff' 'false' -OnlyIfMissing
     Set-IniValue $ini 'AutoUpdater' 'CheckAtStartup' 'false' -OnlyIfMissing
-    Set-IniValue $ini 'BIOS' 'SearchDirectory' (Join-Path $Root 'BIOS/PS1')
-    Set-IniValue $ini 'GameList' 'RecursivePaths' (Join-Path $Root 'ROMs/psx') -OnlyIfMissing
+    Set-IniValue $ini 'BIOS' 'SearchDirectory' (Get-CleanPath $Root 'BIOS/PS1')
+    Set-IniValue $ini 'GameList' 'RecursivePaths' (Get-CleanPath $Root 'ROMs/psx') -OnlyIfMissing
     Set-IniValue $ini 'GPU' 'ResolutionScale' ([string]$Quality.PS1)
     Set-IniValue $ini 'GPU' 'PGXPEnable' 'true' -OnlyIfMissing
     Set-IniValue $ini 'InputSources' 'Keyboard' 'true' -OnlyIfMissing
@@ -333,7 +339,7 @@ function Set-FlycastConfig {
     Set-IniValue $cfg 'config' 'rend.Resolution' ([string]$Quality.Dreamcast)
     Set-IniValue $cfg 'config' 'pvr.rend' '4' -OnlyIfMissing
     Set-IniValue $cfg 'config' 'UploadCrashLogs' 'no' -OnlyIfMissing
-    Set-IniValue $cfg 'config' 'Dreamcast.ContentPath' (Join-Path $Root 'ROMs/dreamcast') -OnlyIfMissing
+    Set-IniValue $cfg 'config' 'Dreamcast.ContentPath' (Get-CleanPath $Root 'ROMs/dreamcast') -OnlyIfMissing
     Set-IniValue $cfg 'window' 'fullscreen' 'yes' -OnlyIfMissing
 }
 
@@ -486,4 +492,4 @@ function Test-HdQuality {
 }
 
 Export-ModuleMember -Function Get-IniValue, Set-IniValue, Get-QualityProfile, Select-Quality, Save-Url, Save-Package,
-    Test-FileHash, Expand-Package, Set-AllConfigs, Test-HdQuality, Get-PictureLines
+    Test-FileHash, Expand-Package, Set-AllConfigs, Test-HdQuality, Get-PictureLines, Get-CleanPath

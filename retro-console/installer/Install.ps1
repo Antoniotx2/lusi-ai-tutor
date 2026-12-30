@@ -127,7 +127,7 @@ if (-not $ConfigOnly) {
     $sevenZip = ''
     foreach ($package in $list.packages) {
         Write-Step $package.title
-        $target = Join-Path $InstallDir $package.target
+        $target = Get-CleanPath $InstallDir $package.target
         $exe = Join-Path $target $package.exe
         $mark = Join-Path $target '.installed-version'
         try {
